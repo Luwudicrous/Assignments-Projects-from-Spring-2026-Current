@@ -54,53 +54,75 @@ int main()
   return 0;
 }*/
 
-int main(){
+int main(){ 
+    int num_chars;
+    cin >> num_chars;
+
+    vector<string> characters;
+    vector<int> freqs;
+
+    for(int i = 0; i < num_chars; i++){
+      string temp_char;
+      int freq;
+
+      cin >> temp_char;
+      cin >> freq;
+
+      characters.push_back(temp_char);
+      freqs.push_back(freq);
+    }
     string encoding = "10100010000010000001010001100011100010010010100010110110001100";
     //cin >> encoding;
 
-    bool oneTrip = true;
-
-    if(oneTrip){ cout << "oneTrip exists.\n"; }
+    
 
     vector<int> indices;
+    vector<string> seperate;
     int ind_checker = 0;
 
     for(int i = 0; i < encoding.length(); i++){
       if(encoding[i] == '1'){
         if(ind_checker == 0) { 
+          seperate.push_back("1");
           indices.push_back(1);
-          oneTrip = false;
-         }
-         if(oneTrip){
-          i += ind_checker;
-
-          int index = static_cast<int>(pow(2, ind_checker + 1));
-          int plusSum = (index / 2);
-          int tempInd = 1;
-
-          while(ind_checker != 0){
-            if(encoding[i + tempInd] == '1'){
-              index += plusSum;
+          continue;
+        }
+        else {
+            string toAppend;
+            int ind = 0;
+            for(int j = 0; j < ind_checker; j++){
+              toAppend.push_back('0');
             }
-            plusSum /= 2;
-            ind_checker--;
-            tempInd++;
-            
-          }
-          indices.push_back(index);
-        } 
-      }
-      if(!oneTrip){
-        oneTrip = true;
-      } else if (oneTrip){
-        ind_checker++;
-      }
+            ind += static_cast<int>(pow(2, toAppend.size()));
+            int bits = static_cast<int>(pow(2, toAppend.size() - 1));
+
+            toAppend.push_back('1');
+
+            for(int k = 1; k <= ind_checker; k++){
+              toAppend.push_back(encoding[i + k]);
+              if(encoding[i + k] == '1'){
+                ind += bits;
+              }
+              bits /= 2;
+            }
+            seperate.push_back(toAppend);
+            indices.push_back(ind);
+        }
+        i += ind_checker;
+        ind_checker = 0;
+        continue;
+    }
+    ind_checker++;
   }
 
-  for(int i = 0; i < indices.size() - 1; i++){
+  for(int i = 0; i < indices.size(); i++){
+    cout << indices[i] << endl;
+  }
+
+  /*for(int i = 0; i < indices.size() - 1; i++){
     cout << indices[i] << ", ";
   }
-    cout << indices[indices.size() - 1] << endl;
+    cout << indices[indices.size() - 1] << endl;*/
 
     return 0;
 }
